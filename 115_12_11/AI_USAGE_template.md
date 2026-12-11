@@ -1,0 +1,10 @@
+# 第 10 週 AI 使用與驗證紀錄
+
+記錄本人實際操作。來源可填「教師模擬 AI」、「本人使用 AI」或「未使用真實 AI」。人工完成版先保存。
+
+| 來源與目的 | 需求或 Prompt 摘要 | 採納／拒絕及理由 | 人工驗證與最小修正 |
+|---|---|---|---|
+| 本人使用 AI，實作 `SampleReport` 多載方法 | 依課堂規格在 `SampleReport` 新增 `Rover` 詳報版（讀取樣本數與能源）及 `int` 手動清點版（只印樣本數）兩個 `print` 多載方法，並確認字串空格與輸出格式。 | 採納 `print(String label, Rover rover)` 與 `print(String label, int samples)` 的方法簽名與輸出字串格式，因為參數型態各自獨立，符合編譯期依宣告型態區分多載的規則；拒絕在共用報表內使用 `instanceof` 判斷，避免破壞多載設計初衷。 | 逐字核對 `" 樣本數="` 與 `" 能源="` 前的半形空格與註解規格，修改後存檔並確認 `SampleReport.java` 無語法警告或型別衝突[cite: 2, 6, 10]。 |
+| 本人使用 AI，修正 `SampleReportDemo` 與完成 `SampleOverloadDemo` | 確認 `SampleReportDemo` 如何用 `SampleSource` 變數呼叫共用報表並對照 `Rover` 呼叫；依講義 C 順序完成 `SampleOverloadDemo` 的六行並排比較（含 `Rover`、`SampleSource`、`SampleTray` 與手動清點整數 7、0）。 | 採納先宣告 `SampleSource source = rover;` 再傳入 `print` 的寫法，使編譯器正確選用共用報表；拒絕在 `SampleReportDemo` 中刪除 `Rover` 對照行，依實際示範輸出保留四行以完整呈現同一台車不同參考型態的差異。 | 執行 `SampleReportDemo` 驗證輸出四行（`重型探測車 樣本數=6`、`重型探測車 樣本數=6 能源=8`、`樣本盒 樣本數=4`、`空盒 樣本數=0`）[cite: 7]；執行 `SampleOverloadDemo` 驗證輸出六行（含 `手動清點 樣本數=7` 與 `0`），所有數值與標籤皆符合預期[cite: 9]。 |
+| 本人使用 AI，實作 `Rover` 與 `HeavyRover` 建構子多載 | 依課堂進度在抽象類別 `Rover` 新增無參數 `Rover()` 與單參數 `Rover(int energy)` 建構子，並在子類別 `HeavyRover` 新增無參數 `HeavyRover()` 建構子。 | 採納在 `Rover` 中使用 `this(0, 0)` 與 `this(energy, 0)` 委派給雙參數建構子，以及在 `HeavyRover()` 中使用 `super();` 並將 `drillCount` 初始化為 `0` 的寫法，可避免重複初始化程式碼並維持建構契約一致。 | 檢查 `Rover.java` 與 `HeavyRover.java` 的建構子參數與初始化順序，確認 `actionCount` 與 `drillCount` 皆正確歸零，且不影響既有 `HeavyRover(20, 0)` 的呼叫[cite: 12, 13, 14]。 |
+| 本人使用 AI，排除編譯環境錯誤 | 執行程式時出現 `java: duplicate class: HeavyRover` 編譯錯誤，請 AI 協助排查專案設定與重複類別原因。 | 採納「在 IntelliJ IDEA 中單獨開啟 `HomeWork_Overloading` 專案資料夾」的建議，拒絕在 `src` 內隨意修改類別名稱，因為錯誤主因是開啟上層總資料夾導致與前幾週作業的同名類別衝突。 | 透過 IDEA 重新單獨開啟 `HomeWork_Overloading` 目錄，確認 `src` 下僅保留一份 `HeavyRover.java` 後重新編譯，錯誤完全排除並成功執行所有 Demo 程式[cite: 11]。 |
